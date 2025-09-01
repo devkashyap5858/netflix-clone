@@ -1,0 +1,167 @@
+.navbar {
+  width: 100%;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  font-size: 14px;
+  color: #e5e5e5;
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.7) 10%, transparent);
+  z-index: 1;
+}
+
+.navbar_left {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  cursor: pointer;
+}
+
+.navbar_left img {
+  width: 90px;
+}
+
+.navbar_left ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.navbar_right {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.navbar_right .icon {
+  width: 20px;
+  cursor: pointer;
+}
+
+.navbar_profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+}
+
+.navbar_right .profile {
+  border-radius: 4px;
+  width: 35px;
+}
+
+.navbar .dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  background: #191919;
+  padding: 18px 22px;
+  border-radius: 2px;
+  text-decoration: underline;
+  z-index: 1;
+  display: none;
+}
+
+.navbar .dropdown p {
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.navbar_profile.navbar_profile:hover .dropdown {
+  display: block;
+}
+
+.nav_dark {
+  background: #141414;
+}
+
+/* ----------------- RESPONSIVE ----------------- */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .navbar_left {
+    gap: 20px;
+  }
+
+  .navbar_left ul {
+    gap: 15px;
+    font-size: 13px;
+  }
+
+  .navbar_right {
+    gap: 15px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 5%;
+  }
+
+  .navbar_left ul {
+    display: none; /* hide menu items */
+  }
+
+  .navbar_left img {
+    width: 70px;
+  }
+
+  .navbar_right {
+    gap: 10px;
+  }
+
+  /* Hamburger menu */
+  .hamburger {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: #fff;
+    position: relative;
+    cursor: pointer;
+  }
+  .hamburger::before,
+  .hamburger::after {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: #fff;
+    position: absolute;
+    left: 0;
+  }
+  .hamburger::before {
+    top: -8px;
+  }
+  .hamburger::after {
+    top: 8px;
+  }
+
+  /* Dropdown menu for mobile */
+  .mobile_menu {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: #141414;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .mobile_menu.active {
+    display: flex;
+  }
+
+  .mobile_menu li {
+    list-style: none;
+    color: #e5e5e5;
+    font-size: 14px;
+    cursor: pointer;
+  }
+}
