@@ -5,7 +5,7 @@ import { login,signup } from '../../firebase'
 
 const Login = () => {
 
-  const [singState,setSingState] = useState('Sing In');
+  const [singState,setSingState] = useState('Sign In');
 
   const [name,setName] = useState("");
   const [email,setEmail] = useState("");
@@ -14,7 +14,7 @@ const Login = () => {
 
   const user_auth = async(e)=>{
     e.preventDefault();
-    if(singState==='Sing In'){
+    if(singState==='Sign In'){
       await login(email,password);
     }
     else {
@@ -32,7 +32,7 @@ const Login = () => {
       <div className="login_form">
         <h1>{singState}</h1>
         <form>
-          {singState==="Sing Up"?
+          {singState==="Sign Up"?
           <input value={name} onChange={(e)=>{setName(e.target.value)}} type="text" placeholder='Your Name' />:<></>}
           <input value={email} onChange={(e)=>setEmail(e.target.value)} type="email" placeholder='Email' />
           <input value={password} onChange={(e)=>{setPassword(e.target.value)}} type="password" placeholder='Password' />
@@ -49,7 +49,7 @@ const Login = () => {
 
         <div className="form_switch">
 
-          {singState==="Sing In"? <p>New to Netflix? <span onClick={()=>{setSingState("Sing Up")}}>Sign up now</span></p>:<p>Already have an account? <span onClick={()=>{setSingState("Sing In")}}>Sign In</span></p>}
+          {singState==="Sign In"? <p>New to Netflix? <span onClick={()=>{setSingState("Sign Up")}}>Sign up now</span></p>:<p>Already have an account? <span onClick={()=>{setSingState("Sign In")}}>Sign In</span></p>}
         </div>
       </div>
     </div>
